@@ -4,7 +4,7 @@ A personal collection of command-line utilities written in Go.
 
 ## Overview
 
-`tt` is a CLI tool designed to automate and simplify various development tasks. Currently, it primarily focuses on Git-related operations, specifically for formatting branch names.
+`tt` is a CLI tool, build in GoLang, designed to automate and simplify various development tasks. It's also learning oppertunity for me so it will be rough around the edges while I find me feet with Go.
 
 ## Utilities
 
