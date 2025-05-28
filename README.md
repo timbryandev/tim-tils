@@ -1,0 +1,46 @@
+# TimTils (tt)
+
+A personal collection of command-line utilities written in Go.
+
+## Overview
+
+`tt` is a CLI tool designed to automate and simplify various development tasks. Currently, it primarily focuses on Git-related operations, specifically for formatting branch names.
+
+## Utilities
+
+Simply run `tt` with no arguments and you'll get a nice menu displaying all the utilities on offer and example usage.
+
+A short list of named utilites would include:
+* `git-branch` - take a string and converts it into a GIT-friendly string
+
+## Building
+
+### Prerequisites
+
+*   Go (version 1.24.1 or as specified in `go.mod`)
+*   Git (for the `git-branch` functionality to interact with Git)
+
+### Create the executable
+
+To build the executable:
+
+```bash
+go build tt/tt.go
+```
+
+This will create an executable named `tt` in your current directory.
+
+### Local development
+
+The `dev.sh` script is available for development purposes. It will build `tt` from source and execute it - you just need to add a command and arguments.
+
+For example:
+```sh
+./tt-dev git-branch "a branch name"
+```
+
+## Contributing
+
+This is a personal project, but suggestions or ideas are welcome via issues.
+
+---
