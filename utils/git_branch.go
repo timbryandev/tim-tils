@@ -15,7 +15,7 @@ func GitBranch(branchName string) {
 	str = reGcTicket.ReplaceAllStringFunc(str, func(match string) string {
 		return strings.TrimSuffix(match, "-") + "_"
 	})
-	fmt.Printf("Create new branch \"%s\": [y/n] ", str)
+	fmt.Printf("Proceed creating new branch \"%s\"? [y/n] ", str)
 
 	reader := bufio.NewReader(os.Stdin)
 	input, err := reader.ReadString('\n')
