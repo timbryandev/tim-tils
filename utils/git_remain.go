@@ -8,7 +8,11 @@ import (
 	"strings"
 )
 
-func GitReMain() {
+func GitReMain(branchName string) {
+	if branchName == "" {
+		branchName = "main"
+	}
+
 	// Stash any changes before proceeding
 	fmt.Printf("Stash changes on current branch before proceeding?: [y/n] ")
 	reader := bufio.NewReader(os.Stdin)
@@ -32,11 +36,11 @@ func GitReMain() {
 		fmt.Println(string(outputStash))
 	}
 
-	// Checkout main branch
-	cmdCheckout := exec.Command("git", "checkout", "main")
+	// Checkout branch
+	cmdCheckout := exec.Command("git", "checkout", branchName)
 	outputCheckout, errCheckout := cmdCheckout.CombinedOutput()
 	if errCheckout != nil {
-		fmt.Println("❌ Could not checkout main:", errCheckout)
+		fmt.Println("❌ Could not checkout \""+branchName+"\":", errCheckout)
 		if len(outputCheckout) > 0 {
 			fmt.Println(string(outputCheckout))
 		}
@@ -44,11 +48,11 @@ func GitReMain() {
 	}
 	fmt.Println(string(outputCheckout))
 
-	// Reset to origin/HEAD
-	cmdReset := exec.Command("git", "reset", "--hard", "origin/HEAD")
+	// Reset branch
+	cmdReset := exec.Command("git", "reset", "--hard")
 	outputReset, errReset := cmdReset.CombinedOutput()
 	if errReset != nil {
-		fmt.Println("❌ Could not reset to origin/HEAD:", errReset)
+		fmt.Println("❌ Could not reset:", errReset)
 		if len(outputReset) > 0 {
 			fmt.Println(string(outputReset))
 		}
@@ -59,7 +63,7 @@ func GitReMain() {
 	cmdPull := exec.Command("git", "pull")
 	outputPull, errReset := cmdPull.CombinedOutput()
 	if errReset != nil {
-		fmt.Println("❌ Could not reset to origin/HEAD:", errReset)
+		fmt.Println("❌ Could not pull \""+branchName+"\":", errReset)
 		if len(outputPull) > 0 {
 			fmt.Println(string(outputPull))
 		}

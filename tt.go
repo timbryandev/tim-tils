@@ -9,8 +9,8 @@ import (
 
 func logUsage() {
 	fmt.Println("Usage:")
-	fmt.Println("* tt git-branch \"<branch_name>\"")
-	fmt.Println("* tt git-remain")
+	fmt.Println("* tt git-branch <branch_name>")
+	fmt.Println("* tt git-remain <branch_name> (optional - defaults to main)")
 	fmt.Println()
 }
 
@@ -37,13 +37,17 @@ func main() {
 			logUsage()
 			os.Exit(1)
 		}
-		value := os.Args[2]
-		utils.GitBranch(value)
+		branchName := os.Args[2]
+		utils.GitBranch(branchName)
 		return
 	}
 
 	if command == "git-remain" {
-		utils.GitReMain()
+		branchName := ""
+		if len(os.Args) > 2 {
+			branchName = os.Args[2]
+		}
+		utils.GitReMain(branchName)
 		return
 	}
 
