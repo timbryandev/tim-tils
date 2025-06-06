@@ -20,23 +20,34 @@ A short list of named utilites would include:
 *   Go (version 1.24.1 or as specified in `go.mod`)
 *   Git (for the `git-branch` functionality to interact with Git)
 
-### Create the executable
-
-To build the executable:
-
-```bash
-go build tt/tt.go
-```
-
-This will create an executable named `tt` in your current directory.
-
 ### Local development
 
-The `dev.sh` script is available for development purposes. It will build `tt` from source and execute it - you just need to add a command and arguments.
+To build the executable `tt` in your current directory.
+
+```bash
+go build
+./tt git-branch "a branch name"
+```
+
+The `tt-dev` script is available for development purposes. It will build `tt` from source and execute it - you just need to add a command and arguments.
 
 For example:
 ```sh
 ./tt-dev git-branch "a branch name"
+```
+
+### Producing finshed builds/installing
+
+Simply run `go install` to install `tt` in your `~/go/bin` folder
+
+Add an alias for it in your terminal environment of choice (such as `~./bashrc`, `~./zshrc` etc)
+```sh
+alias tt='~/go/bin/tt'
+```
+
+Then you can simply call `tt` from anywhere whith whatever command and args you like:
+```sh
+tt git-branch "a branch name"
 ```
 
 ## Contributing
