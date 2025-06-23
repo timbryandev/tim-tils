@@ -11,7 +11,10 @@ A personal collection of command-line utilities written in Go.
 Simply run `tt` with no arguments and you'll get a nice menu displaying all the utilities on offer and example usage.
 
 A short list of named utilites would include:
-* `git-branch` - take a string and converts it into a GIT-friendly string
+* `tt git-branch` - take a string and converts it into a GIT-friendly string
+* `tt git-force-ci` - will trigger an ammend commit with 0 changes, then force push to origin, which should retrigger any CI processes without needing to make any additional changes
+* `tt git-pr-url` - logs a url in the terminal that links you directly to a GitHub PR for your current branch (if there is one)
+* `tt git-remain` - resets all the changes on your `main` branch for when you accidentally screw up the git history/commits locally
 
 ## Building
 
